@@ -27,7 +27,7 @@ h1{font-size:clamp(28px,3.6vw,44px)}h2{font-size:clamp(22px,2.4vw,30px);margin-b
 .kpi{border-top:3px solid var(--pr);padding-top:8px}.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:600;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-.map{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;height:min(68vh,620px);min-height:380px;touch-action:none;cursor:grab}
+.map{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;height:min(68vh,620px);min-height:380px;touch-action:pan-y;cursor:grab}
 .map.drag{cursor:grabbing}
 .map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .map image{filter:none}
@@ -73,7 +73,7 @@ thead th{position:sticky;top:0;background:var(--bg)}
 .info p{margin:4px 0}.src{font-size:13px;color:var(--mute)}
 a{color:var(--pr)}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.map{height:60vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 .loc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:800px){.loc{grid-template-columns:minmax(0,1fr)}}
 .locmap{min-height:0}.sat{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
@@ -93,6 +93,10 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .foot a{color:#9fd6ea}.foot p{margin:4px 0;max-width:80ch}.foot b{color:#fff}
 .sub{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.lot{transition:none}}
+.go{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.go .k{margin-bottom:2px}.go a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-size:15px;font-weight:500;color:var(--sea)}
+#detail{scroll-margin:12px}
+@media(max-width:900px){.main>div:first-child,.side{display:contents}.map{order:1}#detail{order:2;background:var(--panel);border-radius:8px;padding:16px}.legend{order:3;margin-top:0}.lgn{order:4}.side .f{order:5;margin-top:0;background:var(--panel);border:0;border-radius:8px;padding:16px}.main{gap:14px}}
+@media(max-width:600px){.map{height:min(64vh,112vw);min-height:320px}.stack td.na,.stack td:nth-child(8){display:none}.stack tr{padding-inline:12px;border-bottom:1px solid var(--line)}.stack td:first-child{padding-inline-start:0;font-weight:700;font-size:15px;color:var(--pr)}.stack td:first-child::before{content:none}.stack td::before{color:var(--mute)}.stack td.win{font-weight:600}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <div class="brand"><div class="wrap"><div><small>Trung tâm Phát triển quỹ đất tỉnh Đắk Lắk</small><b>Quỹ đất Đắk Lắk</b></div><span class="stamp"><i></i>Bản chạy thử, chưa công bố</span></div></div>
@@ -113,7 +117,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <div class="map" id="map"><svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="vp"><image id="img" x="0" y="0"/><g id="lots"></g><g id="prices"></g></g></svg>
 <div class="ctrl"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" style="font-size:14px">Toàn</button></div>
 <div class="tip" id="tip"></div></div>
-<div class="legend" id="legend" aria-label="Lọc theo tình trạng và đơn giá khởi điểm"></div><p class="src" style="margin:6px 0 0">Bỏ tích một ô để ẩn nhóm lô đó trên sơ đồ và trong bảng kê. Phóng to sơ đồ để đọc giá trên từng lô: chữ nâu là giá khởi điểm của lô đang mời, chữ xanh là giá trúng.</p>
+<div class="legend" id="legend" aria-label="Lọc theo tình trạng và đơn giá khởi điểm"></div><p class="src lgn" style="margin:6px 0 0">Bỏ tích một ô để ẩn nhóm lô đó trên sơ đồ và trong bảng kê. Phóng to sơ đồ để đọc giá trên từng lô: chữ nâu là giá khởi điểm của lô đang mời, chữ xanh là giá trúng.</p>
 </div>
 <aside class="side" id="side" aria-live="polite">
 <div id="detail"><p class="empty">Chọn một lô trên sơ đồ hoặc trong bảng kê để xem thông tin.</p></div>
@@ -133,7 +137,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <div>
 <p>Khu đất thuộc Khu dân cư phía Bắc của Khu đô thị mới Nam Tuy Hòa, bờ nam sông Đà Rằng, nằm giữa trục Đại lộ Hùng Vương (nối cầu Hùng Vương) và Đại lộ Nguyễn Tất Thành (nối cầu Đà Rằng), Khu phố Phú Đông 1, 2, phường Phú Yên.</p>
 <p>Từ khu đất qua cầu Hùng Vương là vào khu trung tâm phường Tuy Hòa và bãi biển Tuy Hòa.</p>
-<a class="btn" href="https://earth.google.com/web/@13.0673,109.3149,5a,620d,35y,40h,55t,0r">Xem không gian 3D (Google Earth)</a><a class="btn o" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=13.0670%2C109.3147">Xem phố (Street View)</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=13.0670%2C109.3147">Chỉ đường (Google Maps)</a>
+<a class="btn" target="_blank" rel="noopener" href="https://earth.google.com/web/@13.0673,109.3149,5a,620d,35y,40h,55t,0r">Xem không gian 3D (Google Earth)</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=13.0670%2C109.3147">Xem phố (Street View)</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=13.0670%2C109.3147">Chỉ đường (Google Maps)</a>
 <p class="src">Ranh từng lô xem trên sơ đồ phân lô ở trên.</p>
 </div></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -188,7 +192,8 @@ svg.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);
 G.innerHTML=lots.map((l,i)=>`<polygon data-i="${i}" class="lot${['',' sold',' sold',' hy',' cn'][l.tt]}" points="${l.p.map(p=>p.join(',')).join(' ')}" style="${l.gkd?'fill:'+(isS(l)?tcol[l.tb]:col(l.dg)):''}"/>`).join('');
 const PG=document.getElementById('prices');let pOn=true;
 PG.innerHTML=lots.map((l,i)=>{if(!l.gkd)return'';let A=0,cx=0,cy=0,best=0,ang=0;l.p.forEach((a,k)=>{const b=l.p[(k+1)%l.p.length],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cy+=(a[1]+b[1])*c;const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>best){best=d;ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI}});cx/=3*A;cy/=3*A;if(ang>90)ang-=180;if(ang<=-90)ang+=180;if(ang>60)ang-=180;return`<text class="pl${l.tt?' t':''}" data-p="${i}" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${ang.toFixed(1)})">${ty(l.tt?l.gt:l.gkd)}</text>`}).join('');
-let vb={x:0,y:0,w:D.w,h:D.h};const setVB=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const q=svg.getBoundingClientRect();PG.classList.toggle('hide',!pOn||22*Math.min(q.width/vb.w,q.height/vb.h)<9)};addEventListener('resize',()=>setVB());setVB();
+const small=()=>matchMedia('(max-width:600px)').matches,home=()=>small()?{x:1165,y:20,w:1110,h:1290}:{x:0,y:0,w:D.w,h:D.h};
+let vb=home();const setVB=()=>{map.style.touchAction=vb.w<home().w*.98?'none':'pan-y';svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const q=svg.getBoundingClientRect();PG.classList.toggle('hide',!pOn||22*Math.min(q.width/vb.w,q.height/vb.h)<9)};let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;vb=home()}setVB()});setVB();
 function toSvg(cx,cy){const r=svg.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height),ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return{x:vb.x-ox+(cx-r.left)*s,y:vb.y-oy+(cy-r.top)*s,s}}
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}const p=toSvg(cx,cy);const nw=Math.min(D.w*1.2,Math.max(120,vb.w/f));const k=nw/vb.w;vb={x:p.x-(p.x-vb.x)*k,y:p.y-(p.y-vb.y)*k,w:nw,h:vb.h*k};setVB()}
 const fit=()=>{vb={x:0,y:0,w:D.w,h:D.h};setVB()};
@@ -199,20 +204,24 @@ map.addEventListener('pointerdown',e=>{if(e.target.closest('.ctrl'))return;map.s
 map.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)){hover(e);return}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2);pinch=d;moved+=10;return}
  const s=toSvg(0,0).s;vb.x-=(e.clientX-last.x)*s;vb.y-=(e.clientY-last.y)*s;moved+=Math.abs(e.clientX-last.x)+Math.abs(e.clientY-last.y);last={x:e.clientX,y:e.clientY};setVB()});
-const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)map.classList.remove('drag');
- if(moved<6&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.classList.contains('lot')&&!t.classList.contains('off'))select(+t.dataset.i,false)}};
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)map.classList.remove('drag');};
 map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+['touchstart','touchmove'].forEach(t=>map.addEventListener(t,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false}));
+map.addEventListener('click',e=>{if(e.target.closest('.ctrl')||moved>10)return;const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.classList.contains('lot'))select(+t.dataset.i,false)});
 function hover(e){const t=e.target;if(t.classList&&t.classList.contains('lot')){const l=lots[+t.dataset.i];const r=map.getBoundingClientRect();tip.style.display='block';tip.textContent=l.tt===4?`${l.kh}: đang cập nhật`:l.tt===3?`${l.kh} · ${area(l.dt)} m² · đã hủy kết quả, chờ đấu giá lại`:l.tt?`${l.kh} · ${area(l.dt)} m² · giá trúng ${fmt(l.gt)} đ (${pct(l.pc)})`:`${l.kh} · ${area(l.dt)} m² · ${fmt(l.gkd)} đ`;tip.style.left=Math.min(e.clientX-r.left+12,r.width-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}else tip.style.display='none'}
 map.addEventListener('pointerleave',()=>tip.style.display='none');
 // selection
 let cur=-1;
 function select(i,center){cur=i;const l=lots[i];
  G.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));G.querySelector(`[data-i="${i}"]`).classList.add('sel');
- document.querySelectorAll('#tbl tr.sel').forEach(x=>x.classList.remove('sel'));const tr=document.querySelector(`#tbl tr[data-i="${i}"]`);if(tr){tr.classList.add('sel');if(!center)tr.scrollIntoView({block:'nearest'})}
+ document.querySelectorAll('#tbl tr.sel').forEach(x=>x.classList.remove('sel'));const tr=document.querySelector(`#tbl tr[data-i="${i}"]`);if(tr){tr.classList.add('sel');if(!center){const sc=tr.closest('.scroll');sc.scrollTop+=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top-sc.clientHeight/3}}
  if(l.tt===4||l.tt===3)document.getElementById('detail').innerHTML=l.tt===4?`<span class="tag c">Đang cập nhật</span><h3 style="margin-top:8px">${esc(l.kh)}</h3><p class="k">Khu BT01. Thông tin thửa đất đang cập nhật.</p>`:`<span class="tag h">Đã hủy kết quả, chờ đấu giá lại</span><div class="k" style="margin-top:8px">Khu ${esc(l.b)} · thửa số ${l.thua}</div><h3>${esc(l.kh)}</h3><dl><dt>Diện tích</dt><dd>${area(l.dt)} m²</dd><dt>Giá khởi điểm</dt><dd>Đang xác định lại</dd><dt>Mục đích</dt><dd>Đất ở tại đô thị</dd></dl><p class="k" style="margin:12px 0 0">Kết quả phiên 21/11/2026 đã được hủy theo Quyết định số 3761/QĐ-UBND ngày 14/12/2026 của UBND phường Phú Yên.</p>`;
  else document.getElementById('detail').innerHTML=`<span class="tag${l.tt?' x':''}">${l.tt?'Đã đấu giá thành '+PH[l.tt]:'Đang mời đấu giá'}</span><div class="k" style="margin-top:8px">Khu ${esc(l.b)} · thửa số ${l.thua}</div><h3>${esc(l.kh)}</h3><div class="big${l.tt?' win':''}">${fmt(l.tt?l.gt:l.gkd)} đ</div><div class="k">${l.tt?'Giá trúng đấu giá':'Giá khởi điểm'}</div>
  <dl>${l.tt?`<dt>Giá khởi điểm</dt><dd>${fmt(l.gkd)} đ</dd><dt>Cao hơn khởi điểm</dt><dd class="win">${fmt(l.gt-l.gkd)} đ (${pct(l.pc)})</dd><dt>Đơn giá trúng</dt><dd>${(l.gt/l.dt/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})} triệu/m²</dd>`:''}<dt>Diện tích</dt><dd>${area(l.dt)} m²</dd><dt>Đơn giá khởi điểm</dt><dd>${l.dg.toLocaleString('vi-VN',{maximumFractionDigits:2})} triệu/m²</dd>${l.tt?'':`<dt>Tiền đặt trước</dt><dd>${fmt(l.dtr)} đ</dd><dt>Hạn đăng ký</dt><dd>17h30, 06/01/2027</dd>`}<dt>Mục đích</dt><dd>Đất ở tại đô thị</dd></dl>${l.tt?`<p class="k" style="margin:12px 0 0">${l.tt===2?'Đã có quyết định công nhận kết quả trúng đấu giá.':'Kết quả phiên đấu giá, chưa có quyết định công nhận.'}</p>`:''}`;
- if(center){const xs=l.p.map(p=>p[0]),ys=l.p.map(p=>p[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;const w=Math.min(D.w,420),h=w*vb.h/vb.w;vb={x:cx-w/2,y:cy-h/2,w,h};setVB();map.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+ const dt=document.getElementById('detail'),beh=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+ dt.insertAdjacentHTML('beforeend','<div class="go"><div class="k">Vị trí khu đất trên bản đồ</div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=13.0670%2C109.3147">Chỉ đường (Google Maps)</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=13.0670%2C109.3147">Xem phố</a></div>');
+ if(!center&&matchMedia('(max-width:900px)').matches)dt.scrollIntoView({block:dt.offsetHeight>innerHeight-80?'start':'nearest',behavior:beh});
+ if(center){const xs=l.p.map(p=>p[0]),ys=l.p.map(p=>p[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;const w=Math.min(D.w,420),h=w*vb.h/vb.w;vb={x:cx-w/2,y:cy-h/2,w,h};setVB();map.scrollIntoView({block:matchMedia('(max-width:900px)').matches?'start':'nearest',behavior:beh})}}
 // filters + table
 let sk='gkd',sd=1;
 const norm=s=>s.toLowerCase().replace(/[\s\-]/g,'');
@@ -221,7 +230,7 @@ function apply(){const k=fKhu.value,g=+fGia.value||Infinity,q=norm(fQ.value);
  let n=0,sum=0,ns=0,st=0;lots.forEach((l,i)=>{if(l.tt===4)return;const el=G.querySelector(`[data-i="${i}"]`);const v=ok(l);el.classList.toggle('dim',!v);PG.querySelector(`[data-p="${i}"]`)?.classList.toggle('dim',!v);if(v&&l.tt!==3){if(l.tt){ns++;st+=l.gt}else{n++;sum+=l.gkd}}});
  document.getElementById('cnt').textContent=`${n} thửa đang mời phù hợp, tổng giá khởi điểm ${fmt(sum)} đồng${ns?`; ${ns} thửa đã đấu giá thành, tổng giá trúng ${fmt(st)} đồng`:''}`;
  const rows=lots.map((l,i)=>({...l,i})).filter(l=>l.tt!==4&&ok(l)).sort((a,b)=>(RK[a.tt]-RK[b.tt])||(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd);
- document.querySelector('#tbl tbody').innerHTML=rows.map(l=>`<tr data-i="${l.i}" class="${l.tt?'sold':''}${l.i===cur?' sel':''}"><td>${esc(l.kh)}</td><td>${l.tt===3?'Chờ đấu giá lại':l.tt?'Thành '+PH[l.tt]:'Đang mời'}</td><td class="n">${l.thua}</td><td class="n">${area(l.dt)}</td><td class="n">${l.gkd?fmt(l.gkd):'Đang xác định lại'}</td><td class="n${isS(l)?' win':''}">${isS(l)?fmt(l.gt):'–'}</td><td class="n">${isS(l)?pct(l.pc).slice(1,-1):'–'}</td><td class="n">${l.gkd?l.dg.toLocaleString('vi-VN',{maximumFractionDigits:2}):'–'}</td><td class="n">${l.tt?'–':fmt(l.dtr)}</td></tr>`).join('')||'<tr><td colspan="9">Không có thửa nào phù hợp bộ lọc.</td></tr>'}
+ document.querySelector('#tbl tbody').innerHTML=rows.map(l=>`<tr data-i="${l.i}" class="${l.tt?'sold':''}${l.i===cur?' sel':''}"><td>${esc(l.kh)}</td><td>${l.tt===3?'Chờ đấu giá lại':l.tt?'Thành '+PH[l.tt]:'Đang mời'}</td><td class="n">${l.thua}</td><td class="n">${area(l.dt)}</td><td class="n">${l.gkd?fmt(l.gkd):'Đang xác định lại'}</td><td class="n${isS(l)?' win':' na'}">${isS(l)?fmt(l.gt):'–'}</td><td class="n${isS(l)?'':' na'}">${isS(l)?pct(l.pc).slice(1,-1):'–'}</td><td class="n${l.gkd?'':' na'}">${l.gkd?l.dg.toLocaleString('vi-VN',{maximumFractionDigits:2}):'–'}</td><td class="n${l.tt?' na':''}">${l.tt?'–':fmt(l.dtr)}</td></tr>`).join('')||'<tr><td colspan="9">Không có thửa nào phù hợp bộ lọc.</td></tr>'}
 const fKhu=document.getElementById('fKhu'),fGia=document.getElementById('fGia'),fQ=document.getElementById('fQ');
 [fKhu,fGia].forEach(x=>x.onchange=apply);document.getElementById('legend').onchange=e=>{const b=e.target.dataset.b;if(b==null)return;if(b==='off'){const v=e.target.checked;G.querySelectorAll('.lot.cn').forEach(x=>x.style.display=v?'':'none')}else if(b==='hy')hOn=e.target.checked;else if(b[0]==='s')sOn[+b[1]]=e.target.checked;else if(b==='gia'){pOn=e.target.checked;setVB()}else if(b[0]==='t')tOn[+b[1]]=e.target.checked;else bOn[+b]=e.target.checked;apply()};fQ.oninput=apply;
 document.querySelector('#tbl tbody').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(tr)select(+tr.dataset.i,true)};
